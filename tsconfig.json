@@ -1,0 +1,11 @@
+{
+  "extends": "@handijitcom/config/tsconfig/library.json",
+  "compilerOptions": {
+    // Every browser that has OffscreenCanvas 2D runs ES2022 natively; nothing to downlevel.
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    // The physics and the pixel loops read typed arrays inside bounds they compute themselves; the
+    // flag would put an assertion on every one of those reads and catch nothing.
+    "noUncheckedIndexedAccess": false
+  }
+}

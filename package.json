@@ -1,0 +1,111 @@
+{
+  "name": "@handijitcom/snow",
+  "version": "1.0.0",
+  "description": "Interactive seasonal snowfall for websites, drawn in a web worker: crystals drift with the pointer, snow settles on the cards you choose, and what the pointer sweeps up becomes a snowball to throw.",
+  "author": "Ahmet ilhan <ahmetilhan.dev@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/handijit/snow.git"
+  },
+  "homepage": "https://www.handijit.com",
+  "bugs": {
+    "url": "https://github.com/handijit/snow/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./build/index.cjs",
+  "module": "./build/index.mjs",
+  "types": "./build/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./build/index.d.mts",
+        "default": "./build/index.mjs"
+      },
+      "require": {
+        "types": "./build/index.d.ts",
+        "default": "./build/index.cjs"
+      },
+      "default": "./build/index.mjs"
+    },
+    "./worker": {
+      "import": {
+        "types": "./build/worker.d.mts",
+        "default": "./build/worker.mjs"
+      },
+      "require": {
+        "types": "./build/worker.d.ts",
+        "default": "./build/worker.cjs"
+      },
+      "default": "./build/worker.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "worker": [
+        "./build/worker.d.ts"
+      ]
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "build",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "prettier": "@handijitcom/config/prettier",
+  "scripts": {
+    "build": "sh ./scripts/prod-build.sh",
+    "dev": "sh ./scripts/dev-build.sh",
+    "lint": "eslint . --max-warnings 0 && prettier --check .",
+    "format": "prettier --write .",
+    "architecture": "depcruise lib --config .dependency-cruiser.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "test": "vitest run --coverage",
+    "size": "node ./scripts/report-size.mjs",
+    "verify:build": "node ./scripts/verify-build.mjs",
+    "lint:package": "publint && attw --pack .",
+    "test:smoke": "sh ./scripts/smoke-test.sh",
+    "verify": "npm run lint && npm run architecture && npm run typecheck && npm run test && npm run build && npm run verify:build && npm run size && npm run lint:package && npm run test:smoke",
+    "prepublishOnly": "npm run verify"
+  },
+  "keywords": [
+    "snow",
+    "snowfall",
+    "snowflakes",
+    "snowball",
+    "winter",
+    "christmas",
+    "new-year",
+    "seasonal",
+    "canvas",
+    "offscreencanvas",
+    "web-worker",
+    "handijit"
+  ],
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@handijitcom/config": "^1.0.1",
+    "@rollup/plugin-typescript": "^12.4.0",
+    "@types/node": "^24.19.5",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "dependency-cruiser": "^18.9.1",
+    "eslint": "^10.17.0",
+    "jsdom": "^31.0.0",
+    "prettier": "^3.10.2",
+    "publint": "^0.3.25",
+    "rollup": "^4.70.2",
+    "rollup-plugin-dts": "^6.5.1",
+    "tslib": "^2.9.1",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vitest": "^5.1.2"
+  }
+}
