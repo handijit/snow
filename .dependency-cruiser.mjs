@@ -6,10 +6,10 @@ export default library({
   layers: {
     shared: { path: "^lib/(shared|types)/", environment: "shared" },
     index: {
-      path: "^lib/(index\\.ts$|core/|modules/)",
+      path: "^lib/((index|season)\\.ts$|core/|modules/)",
       environment: "renderer",
     },
     worker: { path: "^lib/(worker\\.ts$|worker/)", environment: "renderer" },
   },
-  entries: ["^lib/(index|worker)\\.ts$"],
+  entries: ["^lib/(index|season|worker)\\.ts$"],
 });

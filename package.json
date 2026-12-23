@@ -1,6 +1,6 @@
 {
   "name": "@handijitcom/snow",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Interactive seasonal snowfall for websites, drawn in a web worker: crystals drift with the pointer, snow settles on the cards you choose, and what the pointer sweeps up becomes a snowball to throw.",
   "author": "Ahmet ilhan <ahmetilhan.dev@gmail.com>",
   "license": "MIT",
@@ -30,6 +30,17 @@
       },
       "default": "./build/index.mjs"
     },
+    "./season": {
+      "import": {
+        "types": "./build/season.d.mts",
+        "default": "./build/season.mjs"
+      },
+      "require": {
+        "types": "./build/season.d.ts",
+        "default": "./build/season.cjs"
+      },
+      "default": "./build/season.mjs"
+    },
     "./worker": {
       "import": {
         "types": "./build/worker.d.mts",
@@ -45,6 +56,9 @@
   },
   "typesVersions": {
     "*": {
+      "season": [
+        "./build/season.d.ts"
+      ],
       "worker": [
         "./build/worker.d.ts"
       ]

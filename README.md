@@ -144,10 +144,10 @@ The returned handle:
 
 Listens for the page's messages. Call it once, in the worker.
 
-### `isInSeason(season, date?): boolean`
+### `isInSeason(season, date?): boolean` from `@handijitcom/snow/season`
 
 ```ts
-import { isInSeason } from "@handijitcom/snow";
+import { isInSeason } from "@handijitcom/snow/season";
 
 const winter = { start: "12-15", end: "01-05", timeZone: "Europe/Istanbul" };
 isInSeason(winter, new Date("2026-12-31T12:00:00Z")); // true
@@ -155,13 +155,14 @@ isInSeason(winter, new Date("2027-01-06T12:00:00Z")); // false
 ```
 
 Both days are included. An `end` before `start` crosses the new year. Without `timeZone` the days
-are the device's own; without `date` it is now. A day that is not `MM-DD` throws a `RangeError`.
+are the device's own; without `date` it is now. The main entry exports it too. A day that is not `MM-DD` throws a `RangeError`.
 
 ## Guides
 
 ### Loading it only when it will be seen
 
-Decide before you import, so a visitor outside the season downloads nothing:
+Decide before you import: outside the season a visitor downloads only the date check. Take it from
+`/season`, because a bundler keeps the whole main entry in one piece:
 
 ```ts
 const isWanted =
@@ -199,12 +200,13 @@ package uses no `eval`, no inline script and no `blob:` address.
 
 ## Bundle size
 
-| Entry                      | Loaded by       | Minified and gzipped |
-| -------------------------- | --------------- | -------------------- |
-| `@handijitcom/snow`        | The page        | about 2.6 kB         |
-| `@handijitcom/snow/worker` | The worker file | about 10.7 kB        |
+| Entry                      | Loaded by          | Minified and gzipped |
+| -------------------------- | ------------------ | -------------------- |
+| `@handijitcom/snow`        | The page           | about 2.6 kB         |
+| `@handijitcom/snow/season` | The page, all year | about 0.4 kB         |
+| `@handijitcom/snow/worker` | The worker file    | about 10.7 kB        |
 
-Both ship as ES modules and CommonJS with type definitions.
+All ship as ES modules and CommonJS with type definitions.
 
 ## Troubleshooting
 

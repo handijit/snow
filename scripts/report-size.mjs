@@ -3,12 +3,14 @@ import { brotliCompressSync, gzipSync } from "node:zlib";
 
 // The ES module of each entry is what a bundler reads; each has a gzip budget. The files ship
 // unminified with their comments (the consumer's bundler minifies), so the budgets sit about 10 %
-// above the measured size: enough to catch the worker's code bundled into the page's entry.
+// above the measured size: enough to catch the worker's code bundled into the page's entry,
+// or the page's into the season's.
 const BUDGETS = {
   "build/index.mjs": 5_300,
+  "build/season.mjs": 800,
   "build/worker.mjs": 18_200,
 };
-const ENTRIES = ["index", "worker"];
+const ENTRIES = ["index", "season", "worker"];
 const OUTPUTS = [
   ...Object.keys(BUDGETS),
   ...ENTRIES.map((entry) => `build/${entry}.cjs`),

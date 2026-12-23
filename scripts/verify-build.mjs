@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
-const ENTRIES = ["index", "worker"];
+const ENTRIES = ["index", "season", "worker"];
 
 // Statements only, at the start of a line as Rollup writes them: a comment that mentions
 // `from "@handijitcom/snow/worker"` is no import.

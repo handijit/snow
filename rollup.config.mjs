@@ -3,7 +3,7 @@ import { dts } from "rollup-plugin-dts";
 
 // One build per entry and no chunk shared between them: the page never downloads the physics, the
 // worker never downloads the page's side.
-const ENTRIES = ["index", "worker"];
+const ENTRIES = ["index", "season", "worker"];
 
 // TypeScript alone downlevels to the tsconfig target; no Babel anywhere.
 const ts = () =>
